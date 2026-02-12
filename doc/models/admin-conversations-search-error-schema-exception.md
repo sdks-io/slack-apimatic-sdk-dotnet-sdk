@@ -13,7 +13,7 @@ Schema for error response from admin.conversations.search
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Error` | [`Error9`](../../doc/models/error-9.md) | Required | - |
+| `Error` | [`AdminConversationsSearchErrorEnum`](../../doc/models/admin-conversations-search-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

@@ -13,7 +13,7 @@ Schema for error response from admin.conversations.unarchive
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Error` | [`Error11`](../../doc/models/error-11.md) | Required | - |
+| `Error` | [`AdminConversationsUnarchiveErrorEnum`](../../doc/models/admin-conversations-unarchive-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

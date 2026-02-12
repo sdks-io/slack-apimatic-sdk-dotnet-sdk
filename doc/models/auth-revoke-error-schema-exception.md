@@ -14,7 +14,7 @@ Schema for error response from auth.revoke method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error17`](../../doc/models/error-17.md) | Required | - |
+| `Error` | [`AuthRevokeErrorEnum`](../../doc/models/auth-revoke-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

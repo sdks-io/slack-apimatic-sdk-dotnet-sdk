@@ -14,7 +14,7 @@ Schema for error response files.upload method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error60`](../../doc/models/error-60.md) | Required | - |
+| `Error` | [`FilesUploadErrorEnum`](../../doc/models/files-upload-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

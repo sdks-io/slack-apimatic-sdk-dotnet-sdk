@@ -31,11 +31,11 @@ SlackWebApiClient client = new SlackWebApiClient.Builder()
             "OAuthClientSecret",
             "OAuthRedirectUri"
         )
-        .OAuthScopes(
-            new List<OAuthScope>
+        .OauthScopes(
+            new List<OauthScope>
             {
-                OAuthScope.Admin,
-                OAuthScope.AdminAppsread,
+                OauthScope.Admin,
+                OauthScope.AdminAppsread,
             })
         .Build())
     .HttpClientConfig(httpClientConfig =>
@@ -133,7 +133,7 @@ The gateway for the SDK. This class acts as a factory for the Apis and also hold
 | UsersProfileApi | Gets UsersProfileApi. |
 | ViewsApi | Gets ViewsApi. |
 | WorkflowsApi | Gets WorkflowsApi. |
-| OAuthAuthorizationApi | Gets OAuthAuthorizationApi. |
+| OauthAuthorizationApi | Gets OauthAuthorizationApi. |
 
 ### Properties
 

@@ -14,7 +14,7 @@ Schema for error response from reactions.add method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error65`](../../doc/models/error-65.md) | Required | - |
+| `Error` | [`ReactionsAddErrorEnum`](../../doc/models/reactions-add-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

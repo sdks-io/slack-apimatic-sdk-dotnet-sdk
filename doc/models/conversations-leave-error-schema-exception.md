@@ -14,7 +14,7 @@ Schema for error response from conversations.leave method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error39`](../../doc/models/error-39.md) | Required | - |
+| `Error` | [`ConversationsLeaveErrorEnum`](../../doc/models/conversations-leave-error-enum.md) | Required | - |
 | `Needed` | `string` | Optional | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `Provided` | `string` | Optional | - |

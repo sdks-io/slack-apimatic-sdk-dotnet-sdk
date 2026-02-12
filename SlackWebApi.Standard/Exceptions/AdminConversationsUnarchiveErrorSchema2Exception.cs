@@ -58,7 +58,7 @@ namespace SlackWebApi.Standard.Exceptions
         /// Gets or sets Error.
         /// </summary>
         [JsonProperty("error")]
-        public Models.Error8 Error { get; set; }
+        public Models.AdminConversationsRenameErrorEnum Error { get; set; }
 
         /// <summary>
         /// Gets or sets Ok.

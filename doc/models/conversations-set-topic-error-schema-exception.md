@@ -14,7 +14,7 @@ Schema for error response from conversations.setTopic method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error46`](../../doc/models/error-46.md) | Required | - |
+| `Error` | [`ConversationsSetPurposeErrorEnum`](../../doc/models/conversations-set-purpose-error-enum.md) | Required | - |
 | `Needed` | `string` | Optional | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `Provided` | `string` | Optional | - |

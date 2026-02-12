@@ -13,7 +13,7 @@ Schema for error response from admin.conversations.rename
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Error` | [`Error8`](../../doc/models/error-8.md) | Required | - |
+| `Error` | [`AdminConversationsRenameErrorEnum`](../../doc/models/admin-conversations-rename-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

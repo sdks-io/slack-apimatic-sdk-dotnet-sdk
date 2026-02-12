@@ -16,7 +16,7 @@ Schema for error response from users.setPhoto method
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
 | `DebugStep` | `string` | Optional | possibly DEV/QA only |
 | `Dims` | `string` | Optional | possibly DEV/QA only |
-| `Error` | [`Error98`](../../doc/models/error-98.md) | Required | - |
+| `Error` | [`UsersSetPhotoErrorEnum`](../../doc/models/users-set-photo-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `TimeIdent` | `int?` | Optional | possibly DEV/QA only |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |

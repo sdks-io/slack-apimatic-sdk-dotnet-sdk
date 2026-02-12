@@ -27,8 +27,8 @@ RtmConnectAsync(
 | Parameter | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `token` | `string` | Query, Required | Authentication token. Requires scope: `rtm:stream` |
-| `batchPresenceAware` | `bool?` | Query, Optional | Batch presence deliveries via subscription. Enabling changes the shape of `presence_change` events. See [batch presence](/docs/presence-and-status#batching). |
-| `presenceSub` | `bool?` | Query, Optional | Only deliver presence events when requested by subscription. See [presence subscriptions](/docs/presence-and-status#subscriptions). |
+| `batchPresenceAware` | `bool?` | Query, Optional | Batch presence deliveries via subscription. Enabling changes the shape of `presence_change` events. |
+| `presenceSub` | `bool?` | Query, Optional | Only deliver presence events when requested by subscription |
 
 ## Requires scope
 

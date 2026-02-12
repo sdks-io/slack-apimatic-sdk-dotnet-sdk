@@ -13,7 +13,7 @@ Schema for error response from admin.conversations.getConversationPrefs
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `Error` | [`Error5`](../../doc/models/error-5.md) | Required | - |
+| `Error` | [`AdminConversationsGetConversationPrefsErrorEnum`](../../doc/models/admin-conversations-get-conversation-prefs-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

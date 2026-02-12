@@ -38,7 +38,7 @@ namespace SlackWebApi.Standard
 
         private readonly GlobalConfiguration globalConfiguration;
         private SdkLoggingConfiguration sdkLoggingConfiguration;
-        private const string userAgent = "DotNet-SDK/1.0.0 (OS: {os-info}, Engine: {engine}/{engine-version})";
+        private const string userAgent = "DotNet-SDK/1.0.1 (OS: {os-info}, Engine: {engine}/{engine-version})";
         private readonly HttpCallback httpCallback;
         private readonly Lazy<AdminAppsApi> adminApps;
         private readonly Lazy<AdminAppsApprovedApi> adminAppsApproved;
@@ -95,7 +95,7 @@ namespace SlackWebApi.Standard
         private readonly Lazy<UsersProfileApi> usersProfile;
         private readonly Lazy<ViewsApi> views;
         private readonly Lazy<WorkflowsApi> workflows;
-        private readonly Lazy<OAuthAuthorizationApi> oAuthAuthorization;
+        private readonly Lazy<OauthAuthorizationApi> oauthAuthorization;
 
         private SlackWebApiClient(
             Environment environment,
@@ -111,7 +111,7 @@ namespace SlackWebApi.Standard
             AuthorizationCodeAuthModel = authorizationCodeAuthModel;
             var authorizationCodeAuthManager = new AuthorizationCodeAuthManager(authorizationCodeAuthModel,
                 () => globalConfiguration,
-                () => OAuthAuthorizationApi);
+                () => OauthAuthorizationApi);
             globalConfiguration = new GlobalConfiguration.Builder()
                 .AuthManagers(new Dictionary<string, AuthManager> {
                     {"slackAuth", authorizationCodeAuthManager},
@@ -234,8 +234,8 @@ namespace SlackWebApi.Standard
                 () => new ViewsApi(globalConfiguration));
             this.workflows = new Lazy<WorkflowsApi>(
                 () => new WorkflowsApi(globalConfiguration));
-            this.oAuthAuthorization = new Lazy<OAuthAuthorizationApi>(
-                () => new OAuthAuthorizationApi(globalConfiguration));
+            this.oauthAuthorization = new Lazy<OauthAuthorizationApi>(
+                () => new OauthAuthorizationApi(globalConfiguration));
         }
 
         /// <summary>
@@ -514,9 +514,9 @@ namespace SlackWebApi.Standard
         public WorkflowsApi WorkflowsApi => this.workflows.Value;
 
         /// <summary>
-        /// Gets OAuthAuthorizationApi.
+        /// Gets OauthAuthorizationApi.
         /// </summary>
-        public OAuthAuthorizationApi OAuthAuthorizationApi => this.oAuthAuthorization.Value;
+        public OauthAuthorizationApi OauthAuthorizationApi => this.oauthAuthorization.Value;
 
         /// <summary>
         /// Gets the configuration of the Http Client associated with this client.
@@ -592,19 +592,19 @@ namespace SlackWebApi.Standard
             var builder = new Builder();
 
             string environment = System.Environment.GetEnvironmentVariable("SLACK_WEB_API_STANDARD_ENVIRONMENT");
-            string oAuthClientId = System.Environment.GetEnvironmentVariable("SLACK_WEB_API_STANDARD_O_AUTH_CLIENT_ID");
-            string oAuthClientSecret = System.Environment.GetEnvironmentVariable("SLACK_WEB_API_STANDARD_O_AUTH_CLIENT_SECRET");
-            string oAuthRedirectUri = System.Environment.GetEnvironmentVariable("SLACK_WEB_API_STANDARD_O_AUTH_REDIRECT_URI");
+            string oauthClientId = System.Environment.GetEnvironmentVariable("SLACK_WEB_API_STANDARD_OAUTH_CLIENT_ID");
+            string oauthClientSecret = System.Environment.GetEnvironmentVariable("SLACK_WEB_API_STANDARD_OAUTH_CLIENT_SECRET");
+            string oauthRedirectUri = System.Environment.GetEnvironmentVariable("SLACK_WEB_API_STANDARD_OAUTH_REDIRECT_URI");
 
             if (environment != null)
             {
                 builder.Environment(CoreHelper.JsonDeserialize<Environment>($"\"{environment}\""));
             }
 
-            if (oAuthClientId != null && oAuthClientSecret != null && oAuthRedirectUri != null)
+            if (oauthClientId != null && oauthClientSecret != null && oauthRedirectUri != null)
             {
                 builder.AuthorizationCodeAuth(new AuthorizationCodeAuthModel
-                .Builder(oAuthClientId, oAuthClientSecret, oAuthRedirectUri)
+                .Builder(oauthClientId, oauthClientSecret, oauthRedirectUri)
                 .Build());
             }
 
@@ -727,7 +727,7 @@ namespace SlackWebApi.Standard
             /// <returns>SlackWebApiClient.</returns>
             public SlackWebApiClient Build()
             {
-                if (_authorizationCodeAuthModel.OAuthClientId == null || _authorizationCodeAuthModel.OAuthClientSecret == null || _authorizationCodeAuthModel.OAuthRedirectUri == null)
+                if (_authorizationCodeAuthModel.OauthClientId == null || _authorizationCodeAuthModel.OauthClientSecret == null || _authorizationCodeAuthModel.OauthRedirectUri == null)
                 {
                     _authorizationCodeAuthModel = null;
                 }

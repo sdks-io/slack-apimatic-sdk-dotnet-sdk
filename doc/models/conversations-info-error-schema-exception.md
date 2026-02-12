@@ -14,7 +14,7 @@ Schema for error response from conversations.info method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error34`](../../doc/models/error-34.md) | Required | - |
+| `Error` | [`ConversationsInfoErrorEnum`](../../doc/models/conversations-info-error-enum.md) | Required | - |
 | `Needed` | `string` | Optional | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `Provided` | `string` | Optional | - |

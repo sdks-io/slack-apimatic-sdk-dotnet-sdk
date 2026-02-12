@@ -14,7 +14,7 @@ Schema for error response files.delete method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error55`](../../doc/models/error-55.md) | Required | - |
+| `Error` | [`FilesDeleteErrorEnum`](../../doc/models/files-delete-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

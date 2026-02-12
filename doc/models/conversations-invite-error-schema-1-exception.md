@@ -14,7 +14,7 @@ Schema for error response from conversations.invite method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error35?`](../../doc/models/error-35.md) | Optional | - |
+| `Error` | [`ConversationsInviteErrorEnum?`](../../doc/models/conversations-invite-error-enum.md) | Optional | - |
 | `Errors` | [`List<ErrorsIsReturnedWhenAnErrorAssociatesAnUser>`](../../doc/models/errors-is-returned-when-an-error-associates-an-user.md) | Optional | **Constraints**: *Minimum Items*: `1`, *Unique Items Required* |
 | `Needed` | `string` | Optional | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |

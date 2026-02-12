@@ -129,7 +129,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="tsFrom">Optional parameter: Filter files created after this timestamp (inclusive)..</param>
         /// <param name="tsTo">Optional parameter: Filter files created before this timestamp (inclusive)..</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return..</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <returns>Returns the ApiResponse of Models.DefaultSuccessTemplate response from the API call.</returns>
         public ApiResponse<Models.DefaultSuccessTemplate> FilesRemoteList(
                 string token = null,
@@ -148,7 +148,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="tsFrom">Optional parameter: Filter files created after this timestamp (inclusive)..</param>
         /// <param name="tsTo">Optional parameter: Filter files created before this timestamp (inclusive)..</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return..</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <param name="cancellationToken"> cancellationToken. </param>
         /// <returns>Returns the ApiResponse of Models.DefaultSuccessTemplate response from the API call.</returns>
         public async Task<ApiResponse<Models.DefaultSuccessTemplate>> FilesRemoteListAsync(

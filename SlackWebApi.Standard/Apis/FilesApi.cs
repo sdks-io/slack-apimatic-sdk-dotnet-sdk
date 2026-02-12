@@ -65,7 +65,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="count">Optional parameter: .</param>
         /// <param name="page">Optional parameter: .</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached..</param>
-        /// <param name="cursor">Optional parameter: Parameter for pagination. File comments are paginated for a single file. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection of comments. See [pagination](/docs/pagination) for more details..</param>
+        /// <param name="cursor">Optional parameter: Parameter for pagination. File comments are paginated for a single file. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection of comments..</param>
         /// <returns>Returns the ApiResponse of Models.FilesInfoSchema response from the API call.</returns>
         public ApiResponse<Models.FilesInfoSchema> FilesInfo(
                 string token = null,
@@ -84,7 +84,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="count">Optional parameter: .</param>
         /// <param name="page">Optional parameter: .</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached..</param>
-        /// <param name="cursor">Optional parameter: Parameter for pagination. File comments are paginated for a single file. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection of comments. See [pagination](/docs/pagination) for more details..</param>
+        /// <param name="cursor">Optional parameter: Parameter for pagination. File comments are paginated for a single file. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection of comments..</param>
         /// <param name="cancellationToken"> cancellationToken. </param>
         /// <returns>Returns the ApiResponse of Models.FilesInfoSchema response from the API call.</returns>
         public async Task<ApiResponse<Models.FilesInfoSchema>> FilesInfoAsync(

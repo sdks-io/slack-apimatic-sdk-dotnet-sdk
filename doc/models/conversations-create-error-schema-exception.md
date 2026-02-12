@@ -15,7 +15,7 @@ Schema for error response from conversations.create method
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
 | `Detail` | `string` | Optional | - |
-| `Error` | [`Error32`](../../doc/models/error-32.md) | Required | - |
+| `Error` | [`ConversationsCreateErrorEnum`](../../doc/models/conversations-create-error-enum.md) | Required | - |
 | `Needed` | `string` | Optional | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `Provided` | `string` | Optional | - |

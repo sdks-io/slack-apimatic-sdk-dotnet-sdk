@@ -14,7 +14,7 @@ Schema for error response auth.test method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error18`](../../doc/models/error-18.md) | Required | - |
+| `Error` | [`AuthTestErrorEnum`](../../doc/models/auth-test-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

@@ -59,7 +59,7 @@ namespace SlackWebApi.Standard.Models
         /// <param name="ok">ok.</param>
         /// <param name="user">user.</param>
         public ErrorsIsReturnedWhenAnErrorAssociatesAnUser(
-            Models.Error35 error,
+            Models.ConversationsInviteErrorEnum error,
             string ok,
             string user = null)
         {
@@ -74,7 +74,7 @@ namespace SlackWebApi.Standard.Models
         /// Gets or sets Error.
         /// </summary>
         [JsonProperty("error")]
-        public Models.Error35 Error { get; set; }
+        public Models.ConversationsInviteErrorEnum Error { get; set; }
 
         /// <summary>
         /// Gets or sets Ok.

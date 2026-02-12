@@ -43,10 +43,10 @@ var client = SlackWebApiClient.Builder
   "SlackWebApi": {
     "Environment": "production",
     "AuthorizationCodeAuth": {
-      "OAuthClientId": "oAuthClientId",
-      "OAuthClientSecret": "oAuthClientSecret",
-      "OAuthRedirectUri": "oAuthRedirectUri",
-      "OAuthScopes": [],
+      "OauthClientId": "oauthClientId",
+      "OauthClientSecret": "oauthClientSecret",
+      "OauthRedirectUri": "oauthRedirectUri",
+      "OauthScopes": [],
     },
     "LoggingConfig": {
       "LogLevel": "Debug",

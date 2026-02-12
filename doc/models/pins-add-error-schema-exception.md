@@ -14,7 +14,7 @@ Schema for error response from pins.add method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error62`](../../doc/models/error-62.md) | Required | - |
+| `Error` | [`PinsAddErrorEnum`](../../doc/models/pins-add-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

@@ -31,7 +31,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="types">Optional parameter: Mix and match channel types by providing a comma-separated list of any combination of `public_channel`, `private_channel`, `mpim`, `im`.</param>
         /// <param name="excludeArchived">Optional parameter: Set to `true` to exclude archived channels from the list.</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached. Must be an integer no larger than 1000..</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <returns>Returns the ApiResponse of Models.UsersConversationsSuccessSchema response from the API call.</returns>
         public ApiResponse<Models.UsersConversationsSuccessSchema> UsersConversations(
                 string token = null,
@@ -50,7 +50,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="types">Optional parameter: Mix and match channel types by providing a comma-separated list of any combination of `public_channel`, `private_channel`, `mpim`, `im`.</param>
         /// <param name="excludeArchived">Optional parameter: Set to `true` to exclude archived channels from the list.</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached. Must be an integer no larger than 1000..</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <param name="cancellationToken"> cancellationToken. </param>
         /// <returns>Returns the ApiResponse of Models.UsersConversationsSuccessSchema response from the API call.</returns>
         public async Task<ApiResponse<Models.UsersConversationsSuccessSchema>> UsersConversationsAsync(
@@ -213,7 +213,7 @@ namespace SlackWebApi.Standard.Apis
         /// </summary>
         /// <param name="token">Optional parameter: Authentication token. Requires scope: `users:read`.</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the users list hasn't been reached. Providing no `limit` value will result in Slack attempting to deliver you the entire result set. If the collection is too large you may experience `limit_required` or HTTP 500 errors..</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <param name="includeLocale">Optional parameter: Set this to `true` to receive the locale for users. Defaults to `false`.</param>
         /// <returns>Returns the ApiResponse of Models.UsersListSchema response from the API call.</returns>
         public ApiResponse<Models.UsersListSchema> UsersList(
@@ -228,7 +228,7 @@ namespace SlackWebApi.Standard.Apis
         /// </summary>
         /// <param name="token">Optional parameter: Authentication token. Requires scope: `users:read`.</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the users list hasn't been reached. Providing no `limit` value will result in Slack attempting to deliver you the entire result set. If the collection is too large you may experience `limit_required` or HTTP 500 errors..</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <param name="includeLocale">Optional parameter: Set this to `true` to receive the locale for users. Defaults to `false`.</param>
         /// <param name="cancellationToken"> cancellationToken. </param>
         /// <returns>Returns the ApiResponse of Models.UsersListSchema response from the API call.</returns>

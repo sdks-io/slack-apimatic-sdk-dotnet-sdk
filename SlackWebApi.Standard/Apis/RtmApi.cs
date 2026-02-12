@@ -27,8 +27,8 @@ namespace SlackWebApi.Standard.Apis
         /// Starts a Real Time Messaging session.
         /// </summary>
         /// <param name="token">Required parameter: Authentication token. Requires scope: `rtm:stream`.</param>
-        /// <param name="batchPresenceAware">Optional parameter: Batch presence deliveries via subscription. Enabling changes the shape of `presence_change` events. See [batch presence](/docs/presence-and-status#batching)..</param>
-        /// <param name="presenceSub">Optional parameter: Only deliver presence events when requested by subscription. See [presence subscriptions](/docs/presence-and-status#subscriptions)..</param>
+        /// <param name="batchPresenceAware">Optional parameter: Batch presence deliveries via subscription. Enabling changes the shape of `presence_change` events..</param>
+        /// <param name="presenceSub">Optional parameter: Only deliver presence events when requested by subscription.</param>
         /// <returns>Returns the ApiResponse of Models.RtmConnectSchema response from the API call.</returns>
         public ApiResponse<Models.RtmConnectSchema> RtmConnect(
                 string token,
@@ -40,8 +40,8 @@ namespace SlackWebApi.Standard.Apis
         /// Starts a Real Time Messaging session.
         /// </summary>
         /// <param name="token">Required parameter: Authentication token. Requires scope: `rtm:stream`.</param>
-        /// <param name="batchPresenceAware">Optional parameter: Batch presence deliveries via subscription. Enabling changes the shape of `presence_change` events. See [batch presence](/docs/presence-and-status#batching)..</param>
-        /// <param name="presenceSub">Optional parameter: Only deliver presence events when requested by subscription. See [presence subscriptions](/docs/presence-and-status#subscriptions)..</param>
+        /// <param name="batchPresenceAware">Optional parameter: Batch presence deliveries via subscription. Enabling changes the shape of `presence_change` events..</param>
+        /// <param name="presenceSub">Optional parameter: Only deliver presence events when requested by subscription.</param>
         /// <param name="cancellationToken"> cancellationToken. </param>
         /// <returns>Returns the ApiResponse of Models.RtmConnectSchema response from the API call.</returns>
         public async Task<ApiResponse<Models.RtmConnectSchema>> RtmConnectAsync(

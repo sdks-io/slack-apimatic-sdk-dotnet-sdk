@@ -78,7 +78,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="token">Optional parameter: Authentication token. Requires scope: `stars:read`.</param>
         /// <param name="count">Optional parameter: .</param>
         /// <param name="page">Optional parameter: .</param>
-        /// <param name="cursor">Optional parameter: Parameter for pagination. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection. See [pagination](/docs/pagination) for more details..</param>
+        /// <param name="cursor">Optional parameter: Parameter for pagination. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection..</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached..</param>
         /// <returns>Returns the ApiResponse of Models.StarsListSchema response from the API call.</returns>
         public ApiResponse<Models.StarsListSchema> StarsList(
@@ -95,7 +95,7 @@ namespace SlackWebApi.Standard.Apis
         /// <param name="token">Optional parameter: Authentication token. Requires scope: `stars:read`.</param>
         /// <param name="count">Optional parameter: .</param>
         /// <param name="page">Optional parameter: .</param>
-        /// <param name="cursor">Optional parameter: Parameter for pagination. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection. See [pagination](/docs/pagination) for more details..</param>
+        /// <param name="cursor">Optional parameter: Parameter for pagination. Set `cursor` equal to the `next_cursor` attribute returned by the previous request's `response_metadata`. This parameter is optional, but pagination is mandatory: the default value simply fetches the first "page" of the collection..</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return. Fewer than the requested number of items may be returned, even if the end of the list hasn't been reached..</param>
         /// <param name="cancellationToken"> cancellationToken. </param>
         /// <returns>Returns the ApiResponse of Models.StarsListSchema response from the API call.</returns>

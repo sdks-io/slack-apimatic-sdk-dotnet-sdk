@@ -14,7 +14,7 @@ Schema for error response from files.info method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error56`](../../doc/models/error-56.md) | Required | - |
+| `Error` | [`FilesInfoErrorEnum`](../../doc/models/files-info-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

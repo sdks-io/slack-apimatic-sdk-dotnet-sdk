@@ -14,7 +14,7 @@ Schema for error response from users.info method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | - |
-| `Error` | [`Error92`](../../doc/models/error-92.md) | Required | - |
+| `Error` | [`UsersInfoErrorEnum`](../../doc/models/users-info-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

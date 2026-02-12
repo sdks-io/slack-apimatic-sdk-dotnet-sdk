@@ -14,7 +14,7 @@ Schema for error response from chat.postEphemeral method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error24`](../../doc/models/error-24.md) | Required | - |
+| `Error` | [`ChatPostEphemeralErrorEnum`](../../doc/models/chat-post-ephemeral-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

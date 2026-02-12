@@ -11,40 +11,40 @@ namespace SlackWebApi.Standard.Authentication
     public interface IAuthorizationCodeAuth
     {
         /// <summary>
-        /// Gets string value for oAuthClientId.
+        /// Gets string value for oauthClientId.
         /// </summary>
-        string OAuthClientId { get; }
+        string OauthClientId { get; }
 
         /// <summary>
-        /// Gets string value for oAuthClientSecret.
+        /// Gets string value for oauthClientSecret.
         /// </summary>
-        string OAuthClientSecret { get; }
+        string OauthClientSecret { get; }
 
         /// <summary>
-        /// Gets string value for oAuthRedirectUri.
+        /// Gets string value for oauthRedirectUri.
         /// </summary>
-        string OAuthRedirectUri { get; }
+        string OauthRedirectUri { get; }
 
         /// <summary>
-        /// Gets Models.OAuthToken value for oAuthToken.
+        /// Gets Models.OauthToken value for oauthToken.
         /// </summary>
-        Models.OAuthToken OAuthToken { get; }
+        Models.OauthToken OauthToken { get; }
 
         /// <summary>
-        /// Gets List of Models.OAuthScope value for oAuthScopes.
+        /// Gets List of Models.OauthScope value for oauthScopes.
         /// </summary>
-        List<Models.OAuthScope> OAuthScopes { get; }
+        List<Models.OauthScope> OauthScopes { get; }
 
         /// <summary>
         ///  Returns true if credentials matched.
         /// </summary>
-        /// <param name="oAuthClientId"> The string value for credentials.</param>
-        /// <param name="oAuthClientSecret"> The string value for credentials.</param>
-        /// <param name="oAuthRedirectUri"> The string value for credentials.</param>
-        /// <param name="oAuthToken"> The Models.OAuthToken value for credentials.</param>
-        /// <param name="oAuthScopes"> The List of Models.OAuthScope value for credentials.</param>
+        /// <param name="oauthClientId"> The string value for credentials.</param>
+        /// <param name="oauthClientSecret"> The string value for credentials.</param>
+        /// <param name="oauthRedirectUri"> The string value for credentials.</param>
+        /// <param name="oauthToken"> The Models.OauthToken value for credentials.</param>
+        /// <param name="oauthScopes"> The List of Models.OauthScope value for credentials.</param>
         /// <returns>True if credentials matched.</returns>
-        bool Equals(string oAuthClientId, string oAuthClientSecret, string oAuthRedirectUri, Models.OAuthToken oAuthToken, List<Models.OAuthScope> oAuthScopes);
+        bool Equals(string oauthClientId, string oauthClientSecret, string oauthRedirectUri, Models.OauthToken oauthToken, List<Models.OauthScope> oauthScopes);
 
         /// <summary>
         /// Fetch the OAuth token asynchronously.
@@ -52,7 +52,7 @@ namespace SlackWebApi.Standard.Authentication
         /// <param name="authorizationCode">Authorization code returned by the OAuth provider.</param>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
         /// <returns>OAuthToken.</returns>
-        Task<Models.OAuthToken> FetchTokenAsync(string authorizationCode, Dictionary<string, object> additionalParameters = null);
+        Task<Models.OauthToken> FetchTokenAsync(string authorizationCode, Dictionary<string, object> additionalParameters = null);
 
         /// <summary>
         /// Fetch the OAuth token.
@@ -60,7 +60,7 @@ namespace SlackWebApi.Standard.Authentication
         /// <param name="authorizationCode">Authorization code returned by the OAuth provider.</param>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
         /// <returns>OAuthToken.</returns>
-        Models.OAuthToken FetchToken(string authorizationCode, Dictionary<string, object> additionalParameters = null);
+        Models.OauthToken FetchToken(string authorizationCode, Dictionary<string, object> additionalParameters = null);
 
         /// <summary>
         /// Checks if token is expired.
@@ -73,14 +73,14 @@ namespace SlackWebApi.Standard.Authentication
         /// </summary>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
         /// <returns>OAuthToken.</returns>
-        Models.OAuthToken RefreshToken(Dictionary<string, object> additionalParameters = null);
+        Models.OauthToken RefreshToken(Dictionary<string, object> additionalParameters = null);
 
         /// <summary>
         /// Refresh the OAuth token asynchronously.
         /// </summary>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
         /// <returns>OAuthToken.</returns>
-        Task<Models.OAuthToken> RefreshTokenAsync(Dictionary<string, object> additionalParameters = null);
+        Task<Models.OauthToken> RefreshTokenAsync(Dictionary<string, object> additionalParameters = null);
 
         /// <summary>
         /// Build an authorization URL for taking the user's consent to access data.

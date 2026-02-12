@@ -14,7 +14,7 @@ Schema for error response from reminders.add method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error69`](../../doc/models/error-69.md) | Required | - |
+| `Error` | [`RemindersAddErrorEnum`](../../doc/models/reminders-add-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

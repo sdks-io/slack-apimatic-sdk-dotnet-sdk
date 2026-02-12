@@ -14,7 +14,7 @@ Schema for error response from users.list method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error93`](../../doc/models/error-93.md) | Required | - |
+| `Error` | [`UsersListErrorEnum`](../../doc/models/users-list-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

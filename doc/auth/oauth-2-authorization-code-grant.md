@@ -9,11 +9,11 @@ Documentation for accessing and setting credentials for slackAuth.
 
 | Name | Type | Description | Setter | Getter |
 |  --- | --- | --- | --- | --- |
-| OAuthClientId | `string` | OAuth 2 Client ID | `OAuthClientId` | `OAuthClientId` |
-| OAuthClientSecret | `string` | OAuth 2 Client Secret | `OAuthClientSecret` | `OAuthClientSecret` |
-| OAuthRedirectUri | `string` | OAuth 2 Redirection endpoint or Callback Uri | `OAuthRedirectUri` | `OAuthRedirectUri` |
-| OAuthToken | `Models.OAuthToken` | Object for storing information about the OAuth token | `OAuthToken` | `OAuthToken` |
-| OAuthScopes | `List<Models.OAuthScope>` | List of scopes that apply to the OAuth token | `OAuthScopes` | `OAuthScopes` |
+| OauthClientId | `string` | OAuth 2 Client ID | `OauthClientId` | `OauthClientId` |
+| OauthClientSecret | `string` | OAuth 2 Client Secret | `OauthClientSecret` | `OauthClientSecret` |
+| OauthRedirectUri | `string` | OAuth 2 Redirection endpoint or Callback Uri | `OauthRedirectUri` | `OauthRedirectUri` |
+| OauthToken | `Models.OauthToken` | Object for storing information about the OAuth token | `OauthToken` | `OauthToken` |
+| OauthScopes | `List<Models.OauthScope>` | List of scopes that apply to the OAuth token | `OauthScopes` | `OauthScopes` |
 
 
 
@@ -38,11 +38,11 @@ SlackWebApiClient client = new SlackWebApiClient.Builder()
             "OAuthClientSecret",
             "OAuthRedirectUri"
         )
-        .OAuthScopes(
-            new List<OAuthScope>
+        .OauthScopes(
+            new List<OauthScope>
             {
-                OAuthScope.Admin,
-                OAuthScope.AdminAppsread,
+                OauthScope.Admin,
+                OauthScope.AdminAppsread,
             })
         .Build())
     .Build();
@@ -85,12 +85,12 @@ var authManager = client.AuthorizationCodeAuth;
 
 try
 {
-    OAuthToken token = authManager.FetchToken(authorizationCode);
+    OauthToken token = authManager.FetchToken(authorizationCode);
     // re-instantiate the client with OAuth token
     client = client.ToBuilder()
         .AuthorizationCodeAuth(
             client.AuthorizationCodeAuthModel.ToBuilder()
-                .OAuthToken(token)
+                .OauthToken(token)
                 .Build())
         .Build();
 }
@@ -102,7 +102,7 @@ catch (ApiException e)
 
 ### Scopes
 
-Scopes enable your application to only request access to the resources it needs while enabling users to control the amount of access they grant to your application. Available scopes are defined in the [`OAuthScope`](../../doc/models/o-auth-scope.md) enumeration.
+Scopes enable your application to only request access to the resources it needs while enabling users to control the amount of access they grant to your application. Available scopes are defined in the [`OauthScope`](../../doc/models/oauth-scope.md) enumeration.
 
 | Scope Name | Description |
 |  --- | --- |
@@ -183,12 +183,12 @@ if (authManager.IsTokenExpired())
 {
     try
     {
-        OAuthToken token = authManager.RefreshToken();
+        OauthToken token = authManager.RefreshToken();
         // re-instantiate the client with OAuth token
         client = client.ToBuilder()
             .AuthorizationCodeAuth(
                 client.AuthorizationCodeAuthModel.ToBuilder()
-                    .OAuthToken(token)
+                    .OauthToken(token)
                     .Build())
             .Build();
     }
@@ -207,7 +207,7 @@ It is recommended that you store the access token for reuse.
 
 ```csharp
 // store token
-SaveTokenToDatabase(client.AuthorizationCodeAuth.OAuthToken);
+SaveTokenToDatabase(client.AuthorizationCodeAuth.OauthToken);
 ```
 
 ### Creating a client from a stored token
@@ -222,7 +222,7 @@ OAuthToken token = LoadTokenFromDatabase();
 SlackWebApiClient client = client.ToBuilder()
     .AuthorizationCodeAuth(
         client.AuthorizationCodeAuthModel.ToBuilder()
-            .OAuthToken(token)
+            .OauthToken(token)
             .Build())
     .Build();
 ```
@@ -250,17 +250,17 @@ namespace OAuthTestApplication
                         "OAuthClientSecret",
                         "OAuthRedirectUri"
                     )
-                    .OAuthScopes(
-                        new List<OAuthScope>
+                    .OauthScopes(
+                        new List<OauthScope>
                         {
-                            OAuthScope.Admin,
-                            OAuthScope.AdminAppsread,
+                            OauthScope.Admin,
+                            OauthScope.AdminAppsread,
                         })
                     .Build())
                 .Build();
             try
             {
-                OAuthToken token = LoadTokenFromDatabase();
+                OauthToken token = LoadTokenFromDatabase();
 
                 // Set the token if it is not set before
                 if (token == null)
@@ -276,7 +276,7 @@ namespace OAuthTestApplication
                 client = client.ToBuilder()
                     .AuthorizationCodeAuth(
                         client.AuthorizationCodeAuthModel.ToBuilder()
-                            .OAuthToken(token)
+                            .OauthToken(token)
                             .Build())
                     .Build();
             }

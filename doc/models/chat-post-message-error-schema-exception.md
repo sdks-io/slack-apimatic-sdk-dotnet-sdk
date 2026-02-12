@@ -14,7 +14,7 @@ Schema for error response chat.postMessage method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error25`](../../doc/models/error-25.md) | Required | - |
+| `Error` | [`ChatPostMessageErrorEnum`](../../doc/models/chat-post-message-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

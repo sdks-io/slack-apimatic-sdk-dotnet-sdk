@@ -14,7 +14,7 @@ Schema for error response from chat.deleteScheduledMessage method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error21`](../../doc/models/error-21.md) | Required | - |
+| `Error` | [`ChatDeleteScheduledMessageErrorEnum`](../../doc/models/chat-delete-scheduled-message-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

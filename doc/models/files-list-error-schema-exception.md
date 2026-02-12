@@ -14,7 +14,7 @@ Schema for error response from files.list method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error57`](../../doc/models/error-57.md) | Required | - |
+| `Error` | [`FilesListErrorEnum`](../../doc/models/files-list-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

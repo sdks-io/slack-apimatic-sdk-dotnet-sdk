@@ -23,72 +23,72 @@ namespace SlackWebApi.Standard.Authentication
     public class AuthorizationCodeAuthManager : AuthManager, IAuthorizationCodeAuth
     {
         private readonly Func<GlobalConfiguration> getGlobalConfiguration;
-        private readonly Func<OAuthAuthorizationApi> getOAuthController;
+        private readonly Func<OauthAuthorizationApi> getOAuthController;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AuthorizationCodeAuthManager"/> class.
         /// </summary>
         /// <param name="authorizationCodeAuth"> OAuth 2 Authorization Code Model.</param>
         /// <param name="getGlobalConfiguration">A function that provides an instance of <see cref="GlobalConfiguration"/>.</param>
-        /// <param name="getOAuthController">A function that provides an instance of <see cref="OAuthAuthorizationApi"/>.</param>
+        /// <param name="getOAuthController">A function that provides an instance of <see cref="OauthAuthorizationApi"/>.</param>
         internal AuthorizationCodeAuthManager(AuthorizationCodeAuthModel authorizationCodeAuth,
-            Func<GlobalConfiguration> getGlobalConfiguration, Func<OAuthAuthorizationApi> getOAuthController)
+            Func<GlobalConfiguration> getGlobalConfiguration, Func<OauthAuthorizationApi> getOAuthController)
         {
-            OAuthClientId = authorizationCodeAuth?.OAuthClientId;
-            OAuthClientSecret = authorizationCodeAuth?.OAuthClientSecret;
-            OAuthRedirectUri = authorizationCodeAuth?.OAuthRedirectUri;
-            OAuthToken = authorizationCodeAuth?.OAuthToken;
-            OAuthScopes = authorizationCodeAuth?.OAuthScopes;
+            OauthClientId = authorizationCodeAuth?.OauthClientId;
+            OauthClientSecret = authorizationCodeAuth?.OauthClientSecret;
+            OauthRedirectUri = authorizationCodeAuth?.OauthRedirectUri;
+            OauthToken = authorizationCodeAuth?.OauthToken;
+            OauthScopes = authorizationCodeAuth?.OauthScopes;
             this.getGlobalConfiguration = getGlobalConfiguration;
             this.getOAuthController = getOAuthController;
             Parameters(authParameter => authParameter
                 .Header(headerParameter => headerParameter
                     .Setup("Authorization",
-                        OAuthToken?.AccessToken == null ? null : $"Bearer {OAuthToken?.AccessToken}"
+                        OauthToken?.AccessToken == null ? null : $"Bearer {OauthToken?.AccessToken}"
                     ).Required()));
         }
 
         /// <summary>
-        /// Gets string value for oAuthClientId.
+        /// Gets string value for oauthClientId.
         /// </summary>
-        public string OAuthClientId { get; }
+        public string OauthClientId { get; }
 
         /// <summary>
-        /// Gets string value for oAuthClientSecret.
+        /// Gets string value for oauthClientSecret.
         /// </summary>
-        public string OAuthClientSecret { get; }
+        public string OauthClientSecret { get; }
 
         /// <summary>
-        /// Gets string value for oAuthRedirectUri.
+        /// Gets string value for oauthRedirectUri.
         /// </summary>
-        public string OAuthRedirectUri { get; }
+        public string OauthRedirectUri { get; }
 
         /// <summary>
-        /// Gets Models.OAuthToken value for oAuthToken.
+        /// Gets Models.OauthToken value for oauthToken.
         /// </summary>
-        public Models.OAuthToken OAuthToken { get; }
+        public Models.OauthToken OauthToken { get; }
 
         /// <summary>
-        /// Gets List of Models.OAuthScope value for oAuthScopes.
+        /// Gets List of Models.OauthScope value for oauthScopes.
         /// </summary>
-        public List<Models.OAuthScope> OAuthScopes { get; }
+        public List<Models.OauthScope> OauthScopes { get; }
 
         /// <summary>
         /// Check if credentials match.
         /// </summary>
-        /// <param name="oAuthClientId"> The string value for credentials.</param>
-        /// <param name="oAuthClientSecret"> The string value for credentials.</param>
-        /// <param name="oAuthRedirectUri"> The string value for credentials.</param>
-        /// <param name="oAuthToken"> The Models.OAuthToken value for credentials.</param>
-        /// <param name="oAuthScopes"> The List of Models.OAuthScope value for credentials.</param>
+        /// <param name="oauthClientId"> The string value for credentials.</param>
+        /// <param name="oauthClientSecret"> The string value for credentials.</param>
+        /// <param name="oauthRedirectUri"> The string value for credentials.</param>
+        /// <param name="oauthToken"> The Models.OauthToken value for credentials.</param>
+        /// <param name="oauthScopes"> The List of Models.OauthScope value for credentials.</param>
         /// <returns> True if credentials matched.</returns>
-        public bool Equals(string oAuthClientId, string oAuthClientSecret, string oAuthRedirectUri, Models.OAuthToken oAuthToken, List<Models.OAuthScope> oAuthScopes)
+        public bool Equals(string oauthClientId, string oauthClientSecret, string oauthRedirectUri, Models.OauthToken oauthToken, List<Models.OauthScope> oauthScopes)
         {
-            return oAuthClientId.Equals(this.OAuthClientId)
-                    && oAuthClientSecret.Equals(this.OAuthClientSecret)
-                    && oAuthRedirectUri.Equals(this.OAuthRedirectUri)
-                    && ((oAuthToken == null && this.OAuthToken == null) || (oAuthToken != null && this.OAuthToken != null && oAuthToken.Equals(this.OAuthToken)))
-                    && ((oAuthScopes == null && this.OAuthScopes == null) || (oAuthScopes != null && this.OAuthScopes != null && oAuthScopes.Equals(this.OAuthScopes)));
+            return oauthClientId.Equals(this.OauthClientId)
+                    && oauthClientSecret.Equals(this.OauthClientSecret)
+                    && oauthRedirectUri.Equals(this.OauthRedirectUri)
+                    && ((oauthToken == null && this.OauthToken == null) || (oauthToken != null && this.OauthToken != null && oauthToken.Equals(this.OauthToken)))
+                    && ((oauthScopes == null && this.OauthScopes == null) || (oauthScopes != null && this.OauthScopes != null && oauthScopes.Equals(this.OauthScopes)));
         }
 
         /// <summary>
@@ -96,8 +96,8 @@ namespace SlackWebApi.Standard.Authentication
         /// </summary>
         /// <param name="authorizationCode">Authorization code returned by the OAuth provider.</param>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
-        /// <returns>Models.OAuthToken.</returns>
-        public Models.OAuthToken FetchToken(string authorizationCode, Dictionary<string, object> additionalParameters = null)
+        /// <returns>Models.OauthToken.</returns>
+        public Models.OauthToken FetchToken(string authorizationCode, Dictionary<string, object> additionalParameters = null)
             => CoreHelper.RunTask(FetchTokenAsync(authorizationCode, additionalParameters));
 
         /// <summary>
@@ -105,10 +105,10 @@ namespace SlackWebApi.Standard.Authentication
         /// </summary>
         /// <param name="authorizationCode">Authorization code returned by the OAuth provider.</param>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
-        /// <returns>Models.OAuthToken.</returns>
-        public async Task<Models.OAuthToken> FetchTokenAsync(string authorizationCode, Dictionary<string, object> additionalParameters = null)
+        /// <returns>Models.OauthToken.</returns>
+        public async Task<Models.OauthToken> FetchTokenAsync(string authorizationCode, Dictionary<string, object> additionalParameters = null)
         {
-            var token = await getOAuthController().RequestTokenAsync(BuildBasicAuthHeader(), authorizationCode, OAuthRedirectUri, additionalParameters).ConfigureAwait(false);
+            var token = await getOAuthController().RequestTokenAsync(BuildBasicAuthHeader(), authorizationCode, OauthRedirectUri, additionalParameters).ConfigureAwait(false);
 
             if (token.Data.ExpiresIn != null && token.Data.ExpiresIn != 0)
             {
@@ -124,23 +124,23 @@ namespace SlackWebApi.Standard.Authentication
         /// <returns> Returns true if token is expired.</returns>
         public bool IsTokenExpired()
         {
-           if (this.OAuthToken == null)
+           if (this.OauthToken == null)
            {
                throw new InvalidOperationException("OAuth token is missing.");
            }
         
-           return this.OAuthToken.Expiry != null
-               && this.OAuthToken.Expiry < (long)DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1)).TotalSeconds;
+           return this.OauthToken.Expiry != null
+               && this.OauthToken.Expiry < (long)DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1)).TotalSeconds;
         }
 
         /// <summary>
         /// Refresh the OAuth token asynchronously.
         /// </summary>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
-        /// <returns>Models.OAuthToken.</returns>
-        public async Task<Models.OAuthToken> RefreshTokenAsync(Dictionary<string, object> additionalParameters = null)
+        /// <returns>Models.OauthToken.</returns>
+        public async Task<Models.OauthToken> RefreshTokenAsync(Dictionary<string, object> additionalParameters = null)
         {
-            var token = await getOAuthController().RefreshTokenAsync(BuildBasicAuthHeader(), this.OAuthToken.RefreshToken, this.OAuthScopes.GetValues(), additionalParameters).ConfigureAwait(false);
+            var token = await getOAuthController().RefreshTokenAsync(BuildBasicAuthHeader(), this.OauthToken.RefreshToken, this.OauthScopes.GetValues(), additionalParameters).ConfigureAwait(false);
             return token.Data;
         }
 
@@ -148,8 +148,8 @@ namespace SlackWebApi.Standard.Authentication
         /// Refresh the OAuth token.
         /// </summary>
         /// <param name="additionalParameters">Dictionary of additional parameters.</param>
-        /// <returns>Models.OAuthToken.</returns>
-        public Models.OAuthToken RefreshToken(Dictionary<string, object> additionalParameters = null)
+        /// <returns>Models.OauthToken.</returns>
+        public Models.OauthToken RefreshToken(Dictionary<string, object> additionalParameters = null)
             => CoreHelper.RunTask(RefreshTokenAsync(additionalParameters));
         
 
@@ -164,9 +164,9 @@ namespace SlackWebApi.Standard.Authentication
               .Setup(HttpMethod.Get, "/authorize")
               .Parameters(parameter => parameter
                 .Query(queryParameter => queryParameter.Setup("response_type", "code"))
-                .Query(queryParameter => queryParameter.Setup("client_id", OAuthClientId))
-                .Query(queryParameter => queryParameter.Setup("redirect_uri", OAuthRedirectUri))
-                .Query(queryParameter => queryParameter.Setup("scope", OAuthScopes.GetValues()))
+                .Query(queryParameter => queryParameter.Setup("client_id", OauthClientId))
+                .Query(queryParameter => queryParameter.Setup("redirect_uri", OauthRedirectUri))
+                .Query(queryParameter => queryParameter.Setup("scope", OauthScopes.GetValues()))
                 .Query(queryParameter => queryParameter.Setup("state", state))
                 .AdditionalQueries(additionalQuery => additionalQuery.Setup(additionalParameters)))
               .Build().ConfigureAwait(false);
@@ -179,7 +179,7 @@ namespace SlackWebApi.Standard.Authentication
         public override void Validate()
         {
             base.Validate();
-            if (OAuthToken == null)
+            if (OauthToken == null)
             {
                 throw new ApiException(
                         "Client is not authorized.An OAuth token is needed to make API calls.");
@@ -199,7 +199,7 @@ namespace SlackWebApi.Standard.Authentication
         /// <returns> string. </returns>
         private string BuildBasicAuthHeader()
         {
-            var plainTextBytes = Encoding.UTF8.GetBytes(this.OAuthClientId + ':' + this.OAuthClientSecret);
+            var plainTextBytes = Encoding.UTF8.GetBytes(this.OauthClientId + ':' + this.OauthClientSecret);
             return "Basic " + Convert.ToBase64String(plainTextBytes);
         }
     }
@@ -210,15 +210,15 @@ namespace SlackWebApi.Standard.Authentication
         {
         }
 
-        internal string OAuthClientId { get; set; }
+        internal string OauthClientId { get; set; }
 
-        internal string OAuthClientSecret { get; set; }
+        internal string OauthClientSecret { get; set; }
 
-        internal string OAuthRedirectUri { get; set; }
+        internal string OauthRedirectUri { get; set; }
 
-        internal Models.OAuthToken OAuthToken { get; set; }
+        internal Models.OauthToken OauthToken { get; set; }
 
-        internal List<Models.OAuthScope> OAuthScopes { get; set; }
+        internal List<Models.OauthScope> OauthScopes { get; set; }
 
         /// <summary>
         /// Creates an object of the AuthorizationCodeAuthModel using the values provided for the builder.
@@ -226,9 +226,9 @@ namespace SlackWebApi.Standard.Authentication
         /// <returns>Builder.</returns>
         public Builder ToBuilder()
         {
-            return new Builder(OAuthClientId, OAuthClientSecret, OAuthRedirectUri)
-                .OAuthToken(OAuthToken)
-                .OAuthScopes(OAuthScopes);
+            return new Builder(OauthClientId, OauthClientSecret, OauthRedirectUri)
+                .OauthToken(OauthToken)
+                .OauthScopes(OauthScopes);
         }
 
         /// <summary>
@@ -236,71 +236,71 @@ namespace SlackWebApi.Standard.Authentication
         /// </summary>
         public class Builder
         {
-            private string oAuthClientId;
-            private string oAuthClientSecret;
-            private string oAuthRedirectUri;
-            private Models.OAuthToken oAuthToken;
-            private List<Models.OAuthScope> oAuthScopes;
+            private string oauthClientId;
+            private string oauthClientSecret;
+            private string oauthRedirectUri;
+            private Models.OauthToken oauthToken;
+            private List<Models.OauthScope> oauthScopes;
 
-            public Builder(string oAuthClientId, string oAuthClientSecret, string oAuthRedirectUri)
+            public Builder(string oauthClientId, string oauthClientSecret, string oauthRedirectUri)
             {
-                this.oAuthClientId = oAuthClientId ?? throw new ArgumentNullException(nameof(oAuthClientId));
-                this.oAuthClientSecret = oAuthClientSecret ?? throw new ArgumentNullException(nameof(oAuthClientSecret));
-                this.oAuthRedirectUri = oAuthRedirectUri ?? throw new ArgumentNullException(nameof(oAuthRedirectUri));
+                this.oauthClientId = oauthClientId ?? throw new ArgumentNullException(nameof(oauthClientId));
+                this.oauthClientSecret = oauthClientSecret ?? throw new ArgumentNullException(nameof(oauthClientSecret));
+                this.oauthRedirectUri = oauthRedirectUri ?? throw new ArgumentNullException(nameof(oauthRedirectUri));
             }
 
             /// <summary>
-            /// Sets OAuthClientId.
+            /// Sets OauthClientId.
             /// </summary>
-            /// <param name="oAuthClientId">OAuthClientId.</param>
+            /// <param name="oauthClientId">OauthClientId.</param>
             /// <returns>Builder.</returns>
-            public Builder OAuthClientId(string oAuthClientId)
+            public Builder OauthClientId(string oauthClientId)
             {
-                this.oAuthClientId = oAuthClientId ?? throw new ArgumentNullException(nameof(oAuthClientId));
+                this.oauthClientId = oauthClientId ?? throw new ArgumentNullException(nameof(oauthClientId));
                 return this;
             }
 
             /// <summary>
-            /// Sets OAuthClientSecret.
+            /// Sets OauthClientSecret.
             /// </summary>
-            /// <param name="oAuthClientSecret">OAuthClientSecret.</param>
+            /// <param name="oauthClientSecret">OauthClientSecret.</param>
             /// <returns>Builder.</returns>
-            public Builder OAuthClientSecret(string oAuthClientSecret)
+            public Builder OauthClientSecret(string oauthClientSecret)
             {
-                this.oAuthClientSecret = oAuthClientSecret ?? throw new ArgumentNullException(nameof(oAuthClientSecret));
+                this.oauthClientSecret = oauthClientSecret ?? throw new ArgumentNullException(nameof(oauthClientSecret));
                 return this;
             }
 
             /// <summary>
-            /// Sets OAuthRedirectUri.
+            /// Sets OauthRedirectUri.
             /// </summary>
-            /// <param name="oAuthRedirectUri">OAuthRedirectUri.</param>
+            /// <param name="oauthRedirectUri">OauthRedirectUri.</param>
             /// <returns>Builder.</returns>
-            public Builder OAuthRedirectUri(string oAuthRedirectUri)
+            public Builder OauthRedirectUri(string oauthRedirectUri)
             {
-                this.oAuthRedirectUri = oAuthRedirectUri ?? throw new ArgumentNullException(nameof(oAuthRedirectUri));
+                this.oauthRedirectUri = oauthRedirectUri ?? throw new ArgumentNullException(nameof(oauthRedirectUri));
                 return this;
             }
 
             /// <summary>
-            /// Sets OAuthToken.
+            /// Sets OauthToken.
             /// </summary>
-            /// <param name="oAuthToken">OAuthToken.</param>
+            /// <param name="oauthToken">OauthToken.</param>
             /// <returns>Builder.</returns>
-            public Builder OAuthToken(Models.OAuthToken oAuthToken)
+            public Builder OauthToken(Models.OauthToken oauthToken)
             {
-                this.oAuthToken = oAuthToken;
+                this.oauthToken = oauthToken;
                 return this;
             }
 
             /// <summary>
-            /// Sets OAuthScopes.
+            /// Sets OauthScopes.
             /// </summary>
-            /// <param name="oAuthScopes">OAuthScopes.</param>
+            /// <param name="oauthScopes">OauthScopes.</param>
             /// <returns>Builder.</returns>
-            public Builder OAuthScopes(List<Models.OAuthScope> oAuthScopes)
+            public Builder OauthScopes(List<Models.OauthScope> oauthScopes)
             {
-                this.oAuthScopes = oAuthScopes;
+                this.oauthScopes = oauthScopes;
                 return this;
             }
 
@@ -312,29 +312,32 @@ namespace SlackWebApi.Standard.Authentication
             {
                 return new AuthorizationCodeAuthModel()
                 {
-                    OAuthClientId = this.oAuthClientId,
-                    OAuthClientSecret = this.oAuthClientSecret,
-                    OAuthRedirectUri = this.oAuthRedirectUri,
-                    OAuthToken = this.oAuthToken,
-                    OAuthScopes = this.oAuthScopes
+                    OauthClientId = this.oauthClientId,
+                    OauthClientSecret = this.oauthClientSecret,
+                    OauthRedirectUri = this.oauthRedirectUri,
+                    OauthToken = this.oauthToken,
+                    OauthScopes = this.oauthScopes
                 };
             }
         }
 
         internal static AuthorizationCodeAuthModel FromOptions(AuthorizationCodeAuthModelOptions options)
         {
-            var builder = new Builder(options.OAuthClientId, options.OAuthClientSecret, options.OAuthRedirectUri);
-            if (options.OAuthScopes != null)
-                builder.OAuthScopes(options.OAuthScopes);
+            var builder = new Builder(options.OauthClientId, options.OauthClientSecret, options.OauthRedirectUri);
+            if (options.OauthToken != null)
+                builder.OauthToken(options.OauthToken);
+            if (options.OauthScopes != null)
+                builder.OauthScopes(options.OauthScopes);
             return builder.Build();
         }
     }
 
     public class AuthorizationCodeAuthModelOptions
     {
-        public string OAuthClientId { get; set; }
-        public string OAuthClientSecret { get; set; }
-        public string OAuthRedirectUri { get; set; }
-        public List<Models.OAuthScope> OAuthScopes { get; set; }
+        public string OauthClientId { get; set; }
+        public string OauthClientSecret { get; set; }
+        public string OauthRedirectUri { get; set; }
+        public Models.OauthToken OauthToken { get; set; }
+        public List<Models.OauthScope> OauthScopes { get; set; }
     }
 }

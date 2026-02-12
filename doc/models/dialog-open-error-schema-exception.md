@@ -14,7 +14,7 @@ Schema for error response from dialog.open method
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
 | `Callstack` | `string` | Optional | Note: PHP callstack is only visible in dev/qa |
-| `Error` | [`Error49`](../../doc/models/error-49.md) | Required | - |
+| `Error` | [`DialogOpenErrorEnum`](../../doc/models/dialog-open-error-enum.md) | Required | - |
 | `Ok` | `string` | Required, Constant | **Value**: `"False"` |
 | `AdditionalProperties` | `object this[string key]` | Optional | - |
 

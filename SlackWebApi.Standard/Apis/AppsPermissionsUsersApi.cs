@@ -27,7 +27,7 @@ namespace SlackWebApi.Standard.Apis
         /// Returns list of user grants and corresponding scopes this app has on a team.
         /// </summary>
         /// <param name="token">Required parameter: Authentication token. Requires scope: `none`.</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return..</param>
         /// <returns>Returns the ApiResponse of Models.DefaultSuccessTemplate response from the API call.</returns>
         public ApiResponse<Models.DefaultSuccessTemplate> AppsPermissionsUsersList(
@@ -40,7 +40,7 @@ namespace SlackWebApi.Standard.Apis
         /// Returns list of user grants and corresponding scopes this app has on a team.
         /// </summary>
         /// <param name="token">Required parameter: Authentication token. Requires scope: `none`.</param>
-        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection. See [pagination](/docs/pagination) for more detail..</param>
+        /// <param name="cursor">Optional parameter: Paginate through collections of data by setting the `cursor` parameter to a `next_cursor` attribute returned by a previous request's `response_metadata`. Default value fetches the first "page" of the collection..</param>
         /// <param name="limit">Optional parameter: The maximum number of items to return..</param>
         /// <param name="cancellationToken"> cancellationToken. </param>
         /// <returns>Returns the ApiResponse of Models.DefaultSuccessTemplate response from the API call.</returns>
